@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation";
 import { UserButton } from "@clerk/nextjs";
 import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Home, Receipt, Settings, Menu, X } from "lucide-react";
+import { Home, BarChart3, Settings, Menu, X } from "lucide-react";
 
 const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: Home },
-  { name: "Transactions", href: "/transactions", icon: Receipt },
+  { name: "Home", href: "/dashboard", icon: Home },
+  { name: "Stats", href: "/stats", icon: BarChart3 },
   { name: "Settings", href: "/settings", icon: Settings },
 ];
 
@@ -22,10 +22,10 @@ export function DashboardNav() {
     <>
       {/* Mobile menu button */}
       <div className="lg:hidden">
-        <div className="flex items-center justify-between bg-white dark:bg-gray-800 px-4 py-3 border-b border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between border-b border-gray-200 bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-800">
           <div className="flex items-center space-x-2">
             <div className="rounded-lg bg-blue-600 p-2">
-              <span className="text-lg font-bold text-white">S</span>
+              <span className="text-lg font-bold text-black">S</span>
             </div>
             <span className="text-lg font-bold">Sukli</span>
           </div>
@@ -49,10 +49,10 @@ export function DashboardNav() {
 
       {/* Desktop sidebar */}
       <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
-        <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-white dark:bg-gray-800 px-6 pb-4 border-r border-gray-200 dark:border-gray-700">
+        <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white px-6 pb-4 dark:border-gray-700 dark:bg-gray-800">
           <div className="flex h-16 shrink-0 items-center space-x-2">
             <div className="rounded-lg bg-blue-600 p-2">
-              <span className="text-xl font-bold text-white">S</span>
+              <span className="text-xl font-bold text-black">S</span>
             </div>
             <span className="text-xl font-bold">Sukli</span>
           </div>
@@ -70,8 +70,8 @@ export function DashboardNav() {
                           className={cn(
                             "group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold transition-colors",
                             isActive
-                              ? "bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400"
-                              : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700"
+                              ? "bg-blue-50 text-blue-600 dark:bg-blue-900/50 dark:text-blue-400"
+                              : "text-gray-700 hover:bg-gray-50 hover:text-blue-600 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-blue-400"
                           )}
                         >
                           <item.icon className="h-6 w-6 shrink-0" />
@@ -113,8 +113,8 @@ export function DashboardNav() {
                                 className={cn(
                                   "group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold",
                                   isActive
-                                    ? "bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400"
-                                    : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700"
+                                    ? "bg-blue-50 text-blue-600 dark:bg-blue-900/50 dark:text-blue-400"
+                                    : "text-gray-700 hover:bg-gray-50 hover:text-blue-600 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-blue-400"
                                 )}
                               >
                                 <item.icon className="h-6 w-6 shrink-0" />

@@ -13,7 +13,7 @@ export default async function HomePage() {
   return (
     <div className="relative">
       <ModernLandingPage />
-      <div className="fixed bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent dark:from-black dark:to-transparent pointer-events-none z-50" />
+      <div className="pointer-events-none fixed right-0 bottom-0 left-0 z-50 h-32 bg-gradient-to-t from-white to-transparent dark:from-black dark:to-transparent" />
     </div>
   );
 }

@@ -1,8 +1,8 @@
-// src/app/api/transactions/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
-import { createClient } from "@/shared/lib/supabase/server";
 import { z } from "zod";
+import { ensureUserProfile } from "@/shared/lib/ensure-user-profile";
+import { supabaseAdmin } from "@/shared/lib/supabase/server";
 
 const createTransactionSchema = z.object({
   amount: z.number().positive(),
@@ -29,24 +29,9 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const validatedData = createTransactionSchema.parse(body);
 
-    const supabase = await createClient();
+    const userProfile = await ensureUserProfile(userId);
 
-    // Get user profile
-    const { data: userProfile, error: profileError } = await supabase
-      .from("user_profiles")
-      .select("id")
-      .eq("clerk_user_id", userId)
-      .single();
-
-    if (profileError || !userProfile) {
-      return NextResponse.json(
-        { error: "User profile not found" },
-        { status: 404 }
-      );
-    }
-
-    // Create transaction
-    const { data: transaction, error } = await supabase
+    const { data: transaction, error } = await supabaseAdmin
       .from("transactions")
       .insert({
         user_id: userProfile.id,
@@ -59,13 +44,21 @@ export async function POST(request: NextRequest) {
       throw error;
     }
 
-    return NextResponse.json(transaction);
+    return NextResponse.json(transaction, { status: 201 });
   } catch (error) {
     console.error("Create transaction error:", error);
-    return NextResponse.json(
-      { error: "Failed to create transaction" },
-      { status: 500 }
-    );
+
+    if (error instanceof z.ZodError) {
+      return NextResponse.json(
+        { error: "Invalid transaction data", details: error.flatten() },
+        { status: 400 }
+      );
+    }
+
+    const message =
+      error instanceof Error ? error.message : "Failed to create transaction";
+
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
@@ -78,41 +71,45 @@ export async function GET(request: NextRequest) {
     }
 
     const { searchParams } = new URL(request.url);
-    const page = parseInt(searchParams.get("page") || "1");
-    const limit = parseInt(searchParams.get("limit") || "20");
+    const page = parseInt(searchParams.get("page") || "1", 10);
+    const limit = parseInt(searchParams.get("limit") || "20", 10);
     const type = searchParams.get("type") as "income" | "expense" | null;
+    const q = searchParams.get("q")?.trim() ?? "";
+    const from = searchParams.get("from")?.trim() ?? "";
+    const to = searchParams.get("to")?.trim() ?? "";
     const offset = (page - 1) * limit;
 
-    const supabase = await createClient();
+    const userProfile = await ensureUserProfile(userId);
 
-    // Get user profile
-    const { data: userProfile } = await supabase
-      .from("user_profiles")
-      .select("id")
-      .eq("clerk_user_id", userId)
-      .single();
-
-    if (!userProfile) {
-      return NextResponse.json(
-        { error: "User profile not found" },
-        { status: 404 }
-      );
-    }
-
-    // Build query
-    let query = supabase
+    let query = supabaseAdmin
       .from("transactions")
       .select("*")
       .eq("user_id", userProfile.id)
       .order("transaction_date", { ascending: false });
 
-    // Add type filter if specified
     if (type && ["income", "expense"].includes(type)) {
       query = query.eq("transaction_type", type);
     }
 
-    // Add pagination
-    query = query.range(offset, offset + limit - 1);
+    if (q) {
+      query = query.or(
+        `merchant_name.ilike.%${q}%,category.ilike.%${q}%,description.ilike.%${q}%`
+      );
+    }
+
+    if (from) {
+      query = query.gte("transaction_date", from);
+    }
+    if (to) {
+      query = query.lte("transaction_date", to);
+    }
+
+    // Date windows / full dumps skip pagination.
+    if (!from && !to && limit < 500) {
+      query = query.range(offset, offset + limit - 1);
+    } else {
+      query = query.limit(Math.min(Math.max(limit, 500), 5000));
+    }
 
     const { data: transactions, error } = await query;
 
@@ -123,9 +120,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(transactions);
   } catch (error) {
     console.error("Get transactions error:", error);
-    return NextResponse.json(
-      { error: "Failed to fetch transactions" },
-      { status: 500 }
-    );
+    const message =
+      error instanceof Error ? error.message : "Failed to fetch transactions";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

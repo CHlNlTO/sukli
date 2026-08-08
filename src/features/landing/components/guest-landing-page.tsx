@@ -69,18 +69,18 @@ export function GuestLandingPage() {
 
       {/* Hero Section */}
       <main className="container mx-auto px-4 py-12">
-        <div className="text-center space-y-6 mb-12">
-          <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+        <div className="mb-12 space-y-6 text-center">
+          <h1 className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-4xl font-bold text-transparent md:text-6xl">
             Smart Money Management
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-xl text-gray-600 dark:text-gray-300">
             Transform your receipts into organized transactions instantly with
             AI. No signup required to try it out.
           </p>
         </div>
 
         {/* Upload Section */}
-        <div className="max-w-4xl mx-auto space-y-8">
+        <div className="mx-auto max-w-4xl space-y-8">
           <FileUploadZone
             onFilesSelected={handleFilesSelected}
             disabled={isUploading}
@@ -90,11 +90,11 @@ export function GuestLandingPage() {
           {/* Parsed Results */}
           {uploadedImages.length > 0 && (
             <div className="space-y-6">
-              <h2 className="text-2xl font-semibold text-center">
+              <h2 className="text-center text-2xl font-semibold">
                 Your Parsed Receipts
               </h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {uploadedImages.map((image) => (
                   <ParsedReceiptCard
                     key={image.id}
@@ -109,14 +109,14 @@ export function GuestLandingPage() {
         </div>
 
         {/* Features Section */}
-        <div className="max-w-6xl mx-auto mt-20">
-          <h2 className="text-3xl font-bold text-center mb-12">
+        <div className="mx-auto mt-20 max-w-6xl">
+          <h2 className="mb-12 text-center text-3xl font-bold">
             Why Choose Sukli?
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center space-y-4">
-              <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="space-y-4 text-center">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900">
                 <span className="text-2xl">🤖</span>
               </div>
               <h3 className="text-xl font-semibold">AI-Powered</h3>
@@ -126,8 +126,8 @@ export function GuestLandingPage() {
               </p>
             </div>
 
-            <div className="text-center space-y-4">
-              <div className="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto">
+            <div className="space-y-4 text-center">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
                 <span className="text-2xl">⚡</span>
               </div>
               <h3 className="text-xl font-semibold">Lightning Fast</h3>
@@ -136,8 +136,8 @@ export function GuestLandingPage() {
               </p>
             </div>
 
-            <div className="text-center space-y-4">
-              <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto">
+            <div className="space-y-4 text-center">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900">
                 <span className="text-2xl">🎨</span>
               </div>
               <h3 className="text-xl font-semibold">Customizable</h3>

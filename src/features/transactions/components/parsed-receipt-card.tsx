@@ -119,7 +119,7 @@ export function ParsedReceiptCard({
   };
 
   return (
-    <Card className="w-full max-w-md bg-transparent backdrop-blur-lg border border-gray-200 dark:border-gray-700 shadow-lg hover:shadow-xl transition-shadow duration-300">
+    <Card className="w-full max-w-md border border-gray-200 bg-transparent shadow-lg backdrop-blur-lg transition-shadow duration-300 hover:shadow-xl dark:border-gray-700">
       <CardHeader className="space-y-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-base">Receipt</CardTitle>
@@ -149,8 +149,8 @@ export function ParsedReceiptCard({
         )}
 
         {image.status === "error" && (
-          <div className="text-center py-4">
-            <p className="text-red-500 text-sm">{image.error_message}</p>
+          <div className="py-4 text-center">
+            <p className="text-sm text-red-500">{image.error_message}</p>
             <Button
               variant="outline"
               size="sm"
@@ -167,31 +167,31 @@ export function ParsedReceiptCard({
               {/* Transaction Type Toggle */}
               <div>
                 <Label>Transaction Type</Label>
-                <div className="grid grid-cols-2 gap-1 p-1 bg-muted rounded-lg mt-2">
+                <div className="bg-muted mt-2 grid grid-cols-2 gap-1 rounded-lg p-1">
                   <button
                     type="button"
                     onClick={() => handleTypeChange("expense")}
                     className={cn(
-                      "flex items-center justify-center py-2 px-3 rounded-md text-sm font-medium transition-colors",
+                      "flex items-center justify-center rounded-md px-3 py-2 text-sm font-medium transition-colors",
                       formData.transaction_type === "expense"
                         ? "bg-red-500 text-white shadow-sm"
                         : "text-muted-foreground hover:text-foreground"
                     )}
                   >
-                    <Minus className="w-3 h-3 mr-1" />
+                    <Minus className="mr-1 h-3 w-3" />
                     Expense
                   </button>
                   <button
                     type="button"
                     onClick={() => handleTypeChange("income")}
                     className={cn(
-                      "flex items-center justify-center py-2 px-3 rounded-md text-sm font-medium transition-colors",
+                      "flex items-center justify-center rounded-md px-3 py-2 text-sm font-medium transition-colors",
                       formData.transaction_type === "income"
                         ? "bg-green-500 text-white shadow-sm"
                         : "text-muted-foreground hover:text-foreground"
                     )}
                   >
-                    <Plus className="w-3 h-3 mr-1" />
+                    <Plus className="mr-1 h-3 w-3" />
                     Income
                   </button>
                 </div>
@@ -320,7 +320,7 @@ export function ParsedReceiptCard({
               <Button
                 onClick={handleSave}
                 disabled={isSaving}
-                className="flex-1 hover:-translate-y-0.5 transition duration-200 bg-gradient-to-b from-blue-500 to-blue-700 text-white shadow-[0px_2px_0px_0px_rgba(255,255,255,0.3)_inset]"
+                className="flex-1 bg-gradient-to-b from-blue-500 to-blue-700 text-white shadow-[0px_2px_0px_0px_rgba(255,255,255,0.3)_inset] transition duration-200 hover:-translate-y-0.5"
               >
                 {isSaving ? (
                   <>
@@ -338,7 +338,7 @@ export function ParsedReceiptCard({
                 variant="outline"
                 onClick={() => onDiscard(image.id)}
                 disabled={isSaving}
-                className="hover:-translate-y-0.5 transition duration-200"
+                className="transition duration-200 hover:-translate-y-0.5"
               >
                 <X className="h-4 w-4" />
               </Button>

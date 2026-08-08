@@ -48,7 +48,7 @@ export const Spotlight = ({
           repeatType: "reverse",
           ease: "easeInOut",
         }}
-        className="absolute top-0 left-0 w-screen h-screen pointer-events-none"
+        className="pointer-events-none absolute top-0 left-0 h-screen w-screen"
       >
         <div
           style={{
@@ -91,7 +91,7 @@ export const Spotlight = ({
           repeatType: "reverse",
           ease: "easeInOut",
         }}
-        className="absolute top-0 right-0 w-screen h-screen pointer-events-none"
+        className="pointer-events-none absolute top-0 right-0 h-screen w-screen"
       >
         <div
           style={{

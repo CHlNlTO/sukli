@@ -85,33 +85,33 @@ export default function ScanReceiptPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-20 max-w-2xl mx-auto px-2 sm:px-4 lg:px-8">
+    <div className="bg-background mx-auto min-h-screen max-w-2xl px-2 pb-20 sm:px-4 lg:px-8">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/50">
+      <header className="bg-background/95 border-border/50 sticky top-0 z-50 border-b backdrop-blur-sm">
         <div className="flex items-center justify-between px-4 py-3">
           <button
             onClick={() => {
               stopCamera();
               router.back();
             }}
-            className="p-2 hover:bg-muted rounded-lg transition-colors"
+            className="hover:bg-muted rounded-lg p-2 transition-colors"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="h-5 w-5" />
           </button>
           <h1 className="text-lg font-semibold">Scan Receipt</h1>
           <div className="w-9" /> {/* Spacer */}
         </div>
       </header>
 
-      <div className="px-4 py-6 space-y-6">
+      <div className="space-y-6 px-4 py-6">
         {!isCapturing && uploadedImages.length === 0 && (
-          <div className="text-center space-y-4">
-            <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center mx-auto">
-              <Camera className="w-10 h-10 text-muted-foreground" />
+          <div className="space-y-4 text-center">
+            <div className="bg-muted mx-auto flex h-20 w-20 items-center justify-center rounded-full">
+              <Camera className="text-muted-foreground h-10 w-10" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold mb-2">Ready to scan?</h2>
-              <p className="text-sm text-muted-foreground mb-4">
+              <h2 className="mb-2 text-lg font-semibold">Ready to scan?</h2>
+              <p className="text-muted-foreground mb-4 text-sm">
                 Take a clear photo of your receipt for automatic processing
               </p>
               <Button onClick={startCamera} className="w-full">
@@ -124,25 +124,25 @@ export default function ScanReceiptPage() {
 
         {isCapturing && (
           <div className="space-y-4">
-            <div className="relative aspect-[3/4] bg-black rounded-lg overflow-hidden">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-black">
               <video
                 ref={videoRef}
                 autoPlay
                 playsInline
                 muted
-                className="w-full h-full object-cover"
+                className="h-full w-full object-cover"
               />
 
               {/* Overlay guidelines */}
-              <div className="absolute inset-4 border-2 border-white border-dashed rounded-lg pointer-events-none" />
+              <div className="pointer-events-none absolute inset-4 rounded-lg border-2 border-dashed border-white" />
 
               {/* Capture controls */}
-              <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-4">
+              <div className="absolute right-0 bottom-4 left-0 flex justify-center space-x-4">
                 <Button
                   variant="outline"
                   size="icon"
                   onClick={stopCamera}
-                  className="bg-black/50 border-white/50 hover:bg-black/70"
+                  className="border-white/50 bg-black/50 hover:bg-black/70"
                 >
                   <RotateCcw className="h-4 w-4 text-white" />
                 </Button>
@@ -150,7 +150,7 @@ export default function ScanReceiptPage() {
                 <Button
                   onClick={capturePhoto}
                   disabled={isUploading}
-                  className="w-16 h-16 rounded-full bg-white hover:bg-gray-100"
+                  className="h-16 w-16 rounded-full bg-white hover:bg-gray-100"
                 >
                   <Camera className="h-6 w-6 text-black" />
                 </Button>
@@ -159,7 +159,7 @@ export default function ScanReceiptPage() {
 
             <canvas ref={canvasRef} className="hidden" />
 
-            <p className="text-sm text-muted-foreground text-center">
+            <p className="text-muted-foreground text-center text-sm">
               Position your receipt within the guidelines and tap the capture
               button
             </p>
