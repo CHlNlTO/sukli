@@ -13,6 +13,10 @@ import type { Transaction } from "@/types/database";
 type AppShellContextValue = {
   addOpen: boolean;
   setAddOpen: (open: boolean) => void;
+  searchOpen: boolean;
+  setSearchOpen: (open: boolean) => void;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
   editingTransaction: Transaction | null;
   openAddTransaction: () => void;
   openEditTransaction: (tx: Transaction) => void;
@@ -23,6 +27,8 @@ const AppShellContext = createContext<AppShellContextValue | null>(null);
 
 export function AppShellProvider({ children }: { children: ReactNode }) {
   const [addOpen, setAddOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [editingTransaction, setEditingTransaction] =
     useState<Transaction | null>(null);
 
@@ -49,6 +55,10 @@ export function AppShellProvider({ children }: { children: ReactNode }) {
     () => ({
       addOpen,
       setAddOpen: handleSetAddOpen,
+      searchOpen,
+      setSearchOpen,
+      searchQuery,
+      setSearchQuery,
       editingTransaction,
       openAddTransaction,
       openEditTransaction,
@@ -57,6 +67,8 @@ export function AppShellProvider({ children }: { children: ReactNode }) {
     [
       addOpen,
       handleSetAddOpen,
+      searchOpen,
+      searchQuery,
       editingTransaction,
       openAddTransaction,
       openEditTransaction,
