@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { auth } from "@clerk/nextjs/server";
-import { createClient } from "@/shared/lib/supabase/server";
 import { env } from "../../../lib/env";
 
 const genAI = new GoogleGenerativeAI(env.GEMINI_API_KEY || "");
@@ -77,27 +76,28 @@ export async function POST(request: NextRequest) {
 
     if (userId) {
       try {
-        const supabase = await createClient();
-        const { data: userProfile } = await supabase
+        const { ensureUserProfile } =
+          await import("@/shared/lib/ensure-user-profile");
+        const { supabaseAdmin } = await import("@/shared/lib/supabase/server");
+        const ensured = await ensureUserProfile(userId);
+        const { data: userProfile } = await supabaseAdmin
           .from("user_profiles")
           .select("id, custom_gemini_api_key")
-          .eq("clerk_user_id", userId)
+          .eq("id", ensured.id)
           .single();
 
         if (userProfile) {
-          // Check for active custom prompt
-          const { data: activePrompt } = await supabase
+          const { data: activePrompt } = await supabaseAdmin
             .from("user_prompts")
             .select("prompt_content")
             .eq("user_id", userProfile.id)
             .eq("is_active", true)
-            .single();
+            .maybeSingle();
 
           if (activePrompt) {
             customPrompt = `\n\nAdditionally, follow these user-specific instructions:\n${activePrompt.prompt_content}`;
           }
 
-          // Use custom API key if available
           if (userProfile.custom_gemini_api_key) {
             customGenAI = new GoogleGenerativeAI(
               userProfile.custom_gemini_api_key
@@ -146,7 +146,9 @@ CRITICAL RULES:
 ${customPrompt}`;
 
     const activeGenAI = useCustomApiKey && customGenAI ? customGenAI : genAI;
-    const model = activeGenAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = activeGenAI.getGenerativeModel({
+      model: "gemini-flash-latest",
+    });
 
     console.log("Sending request to Gemini API...");
 
@@ -237,7 +239,6 @@ ${customPrompt}`;
   } catch (error) {
     console.error("Parse receipt error:", error);
 
-    // Return a more specific error message
     if (error instanceof Error) {
       if (error.message.includes("API key")) {
         return NextResponse.json(
@@ -251,6 +252,20 @@ ${customPrompt}`;
           { status: 429 }
         );
       }
+      if (
+        error.message.includes("404") ||
+        error.message.toLowerCase().includes("not found") ||
+        error.message.toLowerCase().includes("model")
+      ) {
+        return NextResponse.json(
+          {
+            error:
+              "Gemini model request failed. Check the model name and API key, then try again.",
+          },
+          { status: 502 }
+        );
+      }
+      return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
     return NextResponse.json(

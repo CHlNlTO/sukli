@@ -1,13 +1,24 @@
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
-import { Inter } from "next/font/google";
+import { DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import { ThemeProvider } from "@/shared/components/theme-provider";
 import { clerkConfig } from "@/shared/lib/clerk/config";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { Analytics } from "@vercel/analytics/next";
 
-const inter = Inter({ subsets: ["latin"] });
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-sukli-sans",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-sukli-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Sukli - Smart Money Management",
@@ -22,7 +33,7 @@ export default function RootLayout({
   return (
     <ClerkProvider {...clerkConfig}>
       <html lang="en" suppressHydrationWarning>
-        <body className={inter.className}>
+        <body className={`${dmSans.variable} ${plexMono.variable} font-sans`}>
           <ThemeProvider>{children}</ThemeProvider>
           <Toaster />
           <Analytics />

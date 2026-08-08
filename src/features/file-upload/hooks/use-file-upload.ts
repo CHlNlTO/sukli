@@ -8,7 +8,19 @@ import {
   ParsedReceiptData,
   Transaction,
 } from "@/types/database";
-import { toast } from "sonner";
+
+function emitToast(
+  title: string,
+  description?: string,
+  status: "success" | "error" | "info" = "info"
+) {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(
+    new CustomEvent("sukli:toast", {
+      detail: { title, description, status },
+    })
+  );
+}
 
 export function useFileUpload() {
   const { user } = useUser();
@@ -37,7 +49,7 @@ export function useFileUpload() {
         }
       } catch (error) {
         console.error("Upload error:", error);
-        toast.error("Some files failed to upload. Please try again.");
+        emitToast("Some files failed to upload", "Please try again.", "error");
       } finally {
         setIsUploading(false);
       }
@@ -162,14 +174,20 @@ export function useFileUpload() {
           throw new Error(`Failed to save transaction: ${errorText}`);
         }
 
-        toast.success("Transaction saved successfully!");
+        const created = await response.json().catch(() => null);
+        emitToast("Transaction saved", undefined, "success");
         removeImage(imageId);
+        if (created) {
+          window.dispatchEvent(
+            new CustomEvent("sukli:transaction-added", { detail: created })
+          );
+        }
       } catch (error) {
         console.error("Save transaction error:", error);
-        toast.error(
-          `Failed to save transaction: ${
-            error instanceof Error ? error.message : "Unknown error"
-          }`
+        emitToast(
+          "Failed to save transaction",
+          error instanceof Error ? error.message : "Unknown error",
+          "error"
         );
       }
     },
